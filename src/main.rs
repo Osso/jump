@@ -227,9 +227,8 @@ mod tests {
     #[test]
     fn test_parse_bookmark_line() {
         let line = "$HOME/projects|proj";
-        let mut parts = line.splitn(2, '|');
-        let path = parts.next().unwrap();
-        let name = parts.next().unwrap();
+        let (path, name) = line.split_once('|').unwrap();
+
         assert_eq!(path, "$HOME/projects");
         assert_eq!(name, "proj");
     }
@@ -237,9 +236,8 @@ mod tests {
     #[test]
     fn test_parse_bookmark_with_pipe_in_path() {
         let line = "$HOME/path|with|pipe|name";
-        let mut parts = line.splitn(2, '|');
-        let path = parts.next().unwrap();
-        let name = parts.next().unwrap();
+        let (path, name) = line.split_once('|').unwrap();
+
         assert_eq!(path, "$HOME/path");
         assert_eq!(name, "with|pipe|name");
     }
